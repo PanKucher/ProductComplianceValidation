@@ -108,51 +108,58 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SMTP_SendEmail" sap:VirtualizedContainerService.HintSize="1133,950" sap2010:WorkflowViewState.IdRef="Sequence_1">
-    <Sequence.Variables>
-      <Variable x:TypeArguments="ss:SecureString" Name="GmailSecurePassword" />
-    </Sequence.Variables>
+  <Sequence DisplayName="SMTP_SendEmail" sap:VirtualizedContainerService.HintSize="1706,1033" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:GetRobotCredential TimeoutMS="{x:Null}" Username="{x:Null}" AssetName="ProcessComplianceValidation - GmailProductValidationEmailAppPassword" CacheStrategy="None" DisplayName="Get Gmail App Credential" FolderPath="Shared/Unattended Automations/Product Compliance Validation" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[GmailSecurePassword]" />
-    <ui:RetryScope DisplayName="Retry Scope - Send SMTP Email" sap:VirtualizedContainerService.HintSize="514,752" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3">
+    <ui:RetryScope DisplayName="Retry Scope - Send SMTP Email" sap:VirtualizedContainerService.HintSize="530,1010" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
-          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="472,554" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="488,812" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <TryCatch DisplayName="Try Catch - Send Email" sap:VirtualizedContainerService.HintSize="438,494" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch DisplayName="Try Catch - Send Email" sap:VirtualizedContainerService.HintSize="454,752" sap2010:WorkflowViewState.IdRef="TryCatch_1">
               <TryCatch.Try>
-                <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="[UiPath.Mail.MailAction.Forward]" AttachmentInputMode="Existing" Body="[in_EmailBody]" ConnectionMode="LegacyConfiguration" ContinueOnError="False" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email" Email="[G_Config(&quot;Email From&quot;).ToString]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="400,243" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[CInt(G_Config(&quot;SMTP Port&quot;))]" SecureConnection="StartTls" SecurePassword="[GmailSecurePassword]" Server="[G_Config(&quot;SMTP Server&quot;).ToString]" Subject="[in_EmailSubject]" To="[in_EmailTo]" UseISConnection="False" UseRichTextEditor="True">
-                  <ui:SendMail.AttachmentsBackup>
-                    <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
-                      <usau:BackupSlot.BackupValues>
-                        <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
-                      </usau:BackupSlot.BackupValues>
-                    </usau:BackupSlot>
-                  </ui:SendMail.AttachmentsBackup>
-                  <ui:SendMail.ConnectionDetailsBackupSlot>
-                    <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
-                      <usau:BackupSlot.BackupValues>
-                        <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
-                          <x:Null />
-                        </scg:List>
-                      </usau:BackupSlot.BackupValues>
-                    </usau:BackupSlot>
-                  </ui:SendMail.ConnectionDetailsBackupSlot>
-                  <ui:SendMail.Files>
-                    <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
-                  </ui:SendMail.Files>
-                </ui:SendMail>
+                <Sequence sap:VirtualizedContainerService.HintSize="416,501" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="ss:SecureString" Name="GmailSecurePassword" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:GetRobotCredential TimeoutMS="{x:Null}" Username="{x:Null}" AssetName="ProductComplianceValidation - GmailProductValidationEmailAppPassword" CacheStrategy="None" DisplayName="Get Gmail App Credential" FolderPath="[G_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="382,175" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[GmailSecurePassword]" />
+                  <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" From="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="[UiPath.Mail.MailAction.Forward]" AttachmentInputMode="Existing" Body="[in_EmailBody]" ConnectionMode="LegacyConfiguration" ContinueOnError="False" CreatedAfterSolutionSupport="True" DisplayName="Send SMTP Email" Email="[G_Config(&quot;Email From&quot;).ToString]" EnableSSL="True" sap:VirtualizedContainerService.HintSize="382,266" sap2010:WorkflowViewState.IdRef="SendMail_1" IgnoreCRL="False" IsBodyHtml="False" Port="[CInt(G_Config(&quot;SMTP Port&quot;))]" SecureConnection="StartTls" SecurePassword="[GmailSecurePassword]" Server="[G_Config(&quot;SMTP Server&quot;).ToString]" Subject="[in_EmailSubject]" To="[in_EmailTo]" UseISConnection="False" UseRichTextEditor="True">
+                    <ui:SendMail.AttachmentsBackup>
+                      <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </ui:SendMail.AttachmentsBackup>
+                    <ui:SendMail.ConnectionDetailsBackupSlot>
+                      <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:List x:TypeArguments="x:Object" x:Key="IntegrationService" Capacity="1">
+                            <x:Null />
+                          </scg:List>
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </ui:SendMail.ConnectionDetailsBackupSlot>
+                    <ui:SendMail.Files>
+                      <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                    </ui:SendMail.Files>
+                  </ui:SendMail>
+                </Sequence>
               </TryCatch.Try>
               <TryCatch.Catches>
-                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="420,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -163,7 +170,7 @@
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                     </ActivityAction.Argument>
-                    <Throw DisplayName="System Exception" Exception="[New SystemException(&quot;SMTP: Send Email: Error occurred while sending email. Exception message: &quot; &amp; exception.Message.ToString)]" sap:VirtualizedContainerService.HintSize="394,90" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                    <Throw DisplayName="System Exception" Exception="[New SystemException(&quot;SMTP: Send Email: Error occurred while sending email. Exception message: &quot; &amp; exception.Message.ToString)]" sap:VirtualizedContainerService.HintSize="398,90" sap2010:WorkflowViewState.IdRef="Throw_1" />
                   </ActivityAction>
                 </Catch>
               </TryCatch.Catches>

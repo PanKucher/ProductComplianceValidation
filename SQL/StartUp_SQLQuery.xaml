@@ -92,7 +92,7 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SQLDatabase" sap:VirtualizedContainerService.HintSize="1262,1094" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SQLDatabase" sap:VirtualizedContainerService.HintSize="1910,1094" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -124,7 +124,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                   </ui:DatabaseConnect>
-                  <If Condition="[out_DatabaseConnection IsNot Nothing And out_DatabaseConnection.State.Value.ToString()=&quot;Open&quot;]" DisplayName="If DBConnection exists" sap:VirtualizedContainerService.HintSize="450,410" sap2010:WorkflowViewState.IdRef="If_1">
+                  <If Condition="[out_DatabaseConnection IsNot Nothing AndAlso out_DatabaseConnection.State.Value.ToString()=&quot;Open&quot;]" DisplayName="If DBConnection exists" sap:VirtualizedContainerService.HintSize="450,410" sap2010:WorkflowViewState.IdRef="If_1">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>

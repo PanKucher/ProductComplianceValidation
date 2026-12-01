@@ -125,7 +125,7 @@
       <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="[Process title]&#xA;[Process description]&#xA;[Additional information (e.g., author, contact information and applications involved and required external setup)]" DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="1927,942.04" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="[Process title]&#xA;[Process description]&#xA;[Additional information (e.g., author, contact information and applications involved and required external setup)]" DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="1723,565" sap2010:WorkflowViewState.IdRef="StateMachine_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -318,7 +318,7 @@
                           <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
                         </ui:InvokeWorkflowFile.Arguments>
                       </ui:InvokeWorkflowFile>
-                      <TryCatch DisplayName="Try Catch Set Transaction Status (Success)" sap:VirtualizedContainerService.HintSize="454,479" sap2010:WorkflowViewState.IdRef="TryCatch_10">
+                      <TryCatch DisplayName="Try Catch Set Transaction Status (Success or Postpone)" sap:VirtualizedContainerService.HintSize="454,479" sap2010:WorkflowViewState.IdRef="TryCatch_10">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -460,7 +460,7 @@
                           </ui:MultipleAssign>
                           <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="SQL_InsertProcessedItemToDb - Invoke Workflow File (SQL\SQL_InsertProcessedItemToDb.xaml)" sap:VirtualizedContainerService.HintSize="479,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_36" UnSafe="False" WorkflowFileName="SQL\SQL_InsertProcessedItemToDb.xaml">
                             <ui:InvokeWorkflowFile.Arguments>
-                              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_SqlValuesInsertParameters">[new System.Collections.Generic.Dictionary(Of System.String, System.Object) From { { "BarcodeNumber", G_BarcodeNumber },{ "VerifiedByGS1", G_VerifiedByGS1 },{ "GS1AdditionalInformation", G_GS1AdditionalinfoJson },{ "IsDangerousProduct", G_isDangerousProduct },{ "DangerType", G_DangerType },{ "DangerDescription", G_DangerDescription },{ "ExceptionType", G_ExceptionType },{ "ExceptionDetail", G_ExceptionDetail },{ "CompletionTime", G_ItemCompletionTime } }]</InArgument>
+                              <scg:Dictionary x:TypeArguments="x:String, Argument" />
                             </ui:InvokeWorkflowFile.Arguments>
                           </ui:InvokeWorkflowFile>
                           <TryCatch DisplayName="Try Catch Set Transaction Status (BRE)" sap:VirtualizedContainerService.HintSize="479,479" sap2010:WorkflowViewState.IdRef="TryCatch_11">
@@ -653,7 +653,7 @@
                                 </ui:InvokeWorkflowFile>
                                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="SQL_InsertProcessedItemToDb - Invoke Workflow File (SQL\SQL_InsertProcessedItemToDb.xaml)" sap:VirtualizedContainerService.HintSize="382,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_37" UnSafe="False" WorkflowFileName="SQL\SQL_InsertProcessedItemToDb.xaml">
                                   <ui:InvokeWorkflowFile.Arguments>
-                                    <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_SqlValuesInsertParameters">[new System.Collections.Generic.Dictionary(Of System.String, System.Object) From { { "BarcodeNumber", G_BarcodeNumber },{ "VerifiedByGS1", G_VerifiedByGS1 },{ "GS1AdditionalInformation", G_GS1AdditionalinfoJson },{ "IsDangerousProduct", G_isDangerousProduct },{ "DangerType", G_DangerType },{ "DangerDescription", G_DangerDescription },{ "ExceptionType", G_ExceptionType },{ "ExceptionDetail", G_ExceptionDetail },{ "CompletionTime", G_ItemCompletionTime } }]</InArgument>
+                                    <scg:Dictionary x:TypeArguments="x:String, Argument" />
                                   </ui:InvokeWorkflowFile.Arguments>
                                 </ui:InvokeWorkflowFile>
                               </Sequence>

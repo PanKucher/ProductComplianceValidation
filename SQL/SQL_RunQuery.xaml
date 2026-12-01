@@ -100,13 +100,13 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SQL_RunQuery" sap:VirtualizedContainerService.HintSize="1279,986.04" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SQL_RunQuery" sap:VirtualizedContainerService.HintSize="1723,941.04" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:RetryScope DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="530,763" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3">
+    <ui:RetryScope DisplayName="Retry Barcodes Extraction" sap:VirtualizedContainerService.HintSize="530,763" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
           <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="488,565" sap2010:WorkflowViewState.IdRef="Sequence_4">
@@ -149,7 +149,15 @@
                     <ActivityAction.Argument>
                       <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
                     </ActivityAction.Argument>
-                    <Rethrow sap:VirtualizedContainerService.HintSize="414,25" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                    <Sequence sap:VirtualizedContainerService.HintSize="416,165" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:DatabaseDisconnect DatabaseConnection="[in_ExistingConnection]" DisplayName="Disconnect from Database" sap:VirtualizedContainerService.HintSize="382,57" sap2010:WorkflowViewState.IdRef="DatabaseDisconnect_2" />
+                      <Rethrow sap:VirtualizedContainerService.HintSize="382,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+                    </Sequence>
                   </ActivityAction>
                 </Catch>
               </TryCatch.Catches>

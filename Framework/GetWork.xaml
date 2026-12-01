@@ -95,10 +95,9 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GetWork" sap:VirtualizedContainerService.HintSize="1279,986.04" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GetWork" sap:VirtualizedContainerService.HintSize="1453,564.6239999999999" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ui:DatabaseConnection" Name="DatabaseConnection" />
-      <Variable x:TypeArguments="sd:DataTable" Name="AddToQueueItems" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
